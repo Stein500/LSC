@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Activity,
   Bell,
@@ -59,6 +59,11 @@ const STATUS_DOT: Record<TicketStatus, string> = {
   error: "bg-[#D1232A]",
 };
 
+// 🔐 LA CLÉ DE LA MAISON — la santé technique de la boutique (voyants serveur,
+// mails, tableau) ne se montre qu'aux initiés : /parametres?cle=colombe-2026
+// À garder en favori sur le téléphone de la cheffe — invisible pour les visiteurs.
+const CLE_MAISON = "colombe-2026";
+
 export default function Parametres() {
   const { items: notifications, unread, clear: clearAll } = useNotifications();
   const online = useOnlineStatus();
@@ -67,6 +72,10 @@ export default function Parametres() {
   const [syncing, setSyncing] = useState(false);
   const pending = useMemo(() => countPendingTickets(), [refreshKey]);
   const tickets = useMemo(() => getTickets(), [refreshKey]);
+
+  // 🔐 Derrière la clé maison, la carte « santé » se dévoile — sinon, rien.
+  const [searchParams] = useSearchParams();
+  const accesMaison = searchParams.get("cle") === CLE_MAISON;
 
   // 📱 Pastille version — visible uniquement dans l'app Colombes.
   const inApp = isColombesApp();
@@ -107,7 +116,7 @@ export default function Parametres() {
 
   return (
     <>
-      <SEO title="Paramètres" description="Réglages de l'atelier, santé de la boutique en direct, alertes et repères utiles." path="/parametres" />
+      <SEO title="Paramètres" description="Réglages d'affichage, demandes et repères utiles de l'atelier." path="/parametres" noindex />
       <PageHero
         title="Paramètres"
         subtitle="Le comptoir des réglages — la santé de la boutique vérifiée en direct, les demandes sous la main, les alertes en douceur."
@@ -122,8 +131,9 @@ export default function Parametres() {
             title={<>Réglages <span style={{ color: "var(--color-orange)" }}>de la maison</span></>}
           />
 
-          {/* 🩺 LA SANTÉ DE LA BOUTIQUE — EN DIRECT */}
-          <SanteCard />
+          {/* 🩺 LA SANTÉ DE LA BOUTIQUE — cachée aux visiteurs,
+              elle ne s'ouvre qu'avec ?cle=colombe-2026 (clé de la maison) */}
+          {accesMaison && <SanteCard />}
 
           <div className="grid lg:grid-cols-2 gap-4">
             <Card className="p-6 min-w-0">

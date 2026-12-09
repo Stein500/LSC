@@ -16,6 +16,7 @@ Allow: /mentions-legales
 Disallow: /api/
 Disallow: /404
 Disallow: /merci
+Disallow: /parametres
 Disallow: /og-*.html$
 Disallow: /*?spa=1$
 
