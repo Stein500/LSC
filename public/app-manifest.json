@@ -1,10 +1,9 @@
 {
   "app": "colombes",
-  "content_version": "2026-12-09T13:00:00Z",
-  "build_id": "arena-cle-maison",
+  "content_version": "2026-12-09T14:00:00Z",
+  "build_id": "arena-vocal-whatsapp",
   "changelog": [
-    "La clé de la maison 🔐 : la santé technique de la boutique (voyants mails/tableau/serveur) ne se montre plus aux visiteurs — /parametres reste le comptoir d'affichage et de repères, les voyants ne s'ouvrent qu'avec ?cle=colombe-2026",
-    "robots.txt : /parametres retiré des chemins offerts aux moteurs de recherche",
-    "Dignité vitrine : plus rien de technique ne dépasse devant les visiteurs et le jury 🕊️"
+    "Sur les formulaires, une autre façon de nous joindre : envoyer un message vocal directement dans WhatsApp, avec des indications simples.",
+    "Les formulaires écrits restent disponibles."
   ]
 }

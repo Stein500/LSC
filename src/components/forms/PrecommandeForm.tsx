@@ -1,3 +1,4 @@
+import { WhatsAppVocal } from "./WhatsAppVocal";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -139,6 +140,7 @@ export function PrecommandeForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit, onInvalid)} onFocus={onFocusFirst} className="space-y-6">
+      <WhatsAppVocal />
       <DraftBanner
         draft={draft}
         onApply={(d) => {
